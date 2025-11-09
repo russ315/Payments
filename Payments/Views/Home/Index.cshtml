@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Commerce Application</h1>
+    <p class="lead">A demonstration of Design Patterns in a Payment Processing System</p>
+    
+    <div class="mt-5">
+        <h3>Design Patterns Implemented</h3>
+        <div class="row mt-4">
+            <div class="col-md-6 offset-md-3">
+                <ul class="list-group text-start">
+                    <li class="list-group-item">✅ Builder Pattern</li>
+                    <li class="list-group-item">✅ Factory Method / Abstract Factory</li>
+                    <li class="list-group-item">✅ Strategy Pattern</li>
+                    <li class="list-group-item">✅ Observer Pattern</li>
+                    <li class="list-group-item">✅ Decorator Pattern</li>
+                    <li class="list-group-item">✅ Facade Pattern</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-5">
+        <a href="@Url.Action("CreateOrder", "Payment")" class="btn btn-success btn-lg me-3">Create New Order</a>
+        <a href="@Url.Action("Index", "Payment")" class="btn btn-primary btn-lg me-3">Go to Payment Processing</a>
+        <a href="@Url.Action("Demo", "Payment")" class="btn btn-secondary btn-lg">View Pattern Demos</a>
+    </div>
+</div>

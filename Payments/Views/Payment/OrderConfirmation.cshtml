@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Order Confirmed!</h3>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success">
+                            <h5>@ViewBag.SuccessMessage</h5>
+                        </div>
+                    }
+
+                    <div class="mb-4">
+                        <h5>Order Details</h5>
+                        <hr />
+                        <p><strong>Order ID:</strong> @ViewBag.OrderId</p>
+                        <p><strong>Transaction ID:</strong> @ViewBag.TransactionId</p>
+                        <p><strong>Final Total:</strong> $@ViewBag.FinalTotal</p>
+                    </div>
+
+                    @if (ViewBag.OrderDescription != null)
+                    {
+                        <div class="mb-4">
+                            <h5>Order Breakdown</h5>
+                            <hr />
+                            <p class="text-muted">@ViewBag.OrderDescription</p>
+                        </div>
+                    }
+
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> All observers (Email, SMS, Logging) have been notified about this order creation.
+                        Check the console/logs to see the Observer Pattern in action.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("CreateOrder", "Payment")" class="btn btn-primary">Create Another Order</a>
+                        <a href="@Url.Action("Index", "Payment")" class="btn btn-secondary">Back to Payment Page</a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

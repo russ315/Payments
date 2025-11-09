@@ -1,0 +1,76 @@
+@model List<object>
+@{
+    ViewData["Title"] = "Design Patterns Demo";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <h2 class="mb-4">Design Patterns Demonstration</h2>
+            <p class="lead">This page demonstrates all 6 design patterns implemented in the Commerce application.</p>
+            
+            @foreach (var demo in Model)
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5>@demo.GetType().GetProperty("pattern")?.GetValue(demo) Pattern</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Description:</strong> @demo.GetType().GetProperty("description")?.GetValue(demo)</p>
+                        
+                        @if (demo.GetType().GetProperty("order") != null)
+                        {
+                            var order = demo.GetType().GetProperty("order")?.GetValue(demo);
+                            <div class="mt-3">
+                                <h6>Order Details:</h6>
+                                <pre class="bg-light p-3">@System.Text.Json.JsonSerializer.Serialize(order, new System.Text.Json.JsonSerializerOptions { WriteIndented = true })</pre>
+                            </div>
+                        }
+                        
+                        @if (demo.GetType().GetProperty("strategies") != null)
+                        {
+                            var strategies = demo.GetType().GetProperty("strategies")?.GetValue(demo) as IEnumerable<object>;
+                            <div class="mt-3">
+                                <h6>Strategy Results:</h6>
+                                <ul class="list-group">
+                                    @foreach (var strategy in strategies ?? Enumerable.Empty<object>())
+                                    {
+                                        <li class="list-group-item">
+                                            <strong>@strategy.GetType().GetProperty("strategy")?.GetValue(strategy):</strong>
+                                            @strategy.GetType().GetProperty("result")?.GetValue(strategy)
+                                            <br>
+                                            <small>Fee: $@strategy.GetType().GetProperty("fee")?.GetValue(strategy)</small>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                        
+                        @if (demo.GetType().GetProperty("breakdown") != null)
+                        {
+                            <div class="mt-3">
+                                <h6>Order Breakdown:</h6>
+                                <p>@demo.GetType().GetProperty("breakdown")?.GetValue(demo)</p>
+                                <p><strong>Base Total:</strong> $@demo.GetType().GetProperty("baseTotal")?.GetValue(demo)</p>
+                                <p><strong>Final Total:</strong> $@demo.GetType().GetProperty("finalTotal")?.GetValue(demo)</p>
+                            </div>
+                        }
+                        
+                        @if (demo.GetType().GetProperty("result") != null)
+                        {
+                            <div class="mt-3">
+                                <p><strong>Result:</strong> @demo.GetType().GetProperty("result")?.GetValue(demo)</p>
+                                <p><strong>Transaction ID:</strong> @demo.GetType().GetProperty("transactionId")?.GetValue(demo)</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            
+            <div class="mt-4">
+                <a href="@Url.Action("Index", "Payment")" class="btn btn-primary">Back to Payment Page</a>
+            </div>
+        </div>
+    </div>
+</div>
+

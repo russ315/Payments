@@ -1,0 +1,183 @@
+@{
+    ViewData["Title"] = "Payment Processing";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h2 class="mb-4">Payment Processing Demo</h2>
+            <p class="lead">This page demonstrates the implementation of 6 design patterns in a Commerce application.</p>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Design Patterns Implemented</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Builder Pattern:</strong> For constructing complex Order objects</li>
+                        <li class="list-group-item"><strong>Factory Method / Abstract Factory:</strong> For creating payment processors</li>
+                        <li class="list-group-item"><strong>Strategy Pattern:</strong> For different payment strategies (Credit Card, PayPal, Bank Transfer)</li>
+                        <li class="list-group-item"><strong>Observer Pattern:</strong> For order status notifications (Email, SMS, Logging)</li>
+                        <li class="list-group-item"><strong>Decorator Pattern:</strong> For adding features to orders (Tax, Shipping, Discounts)</li>
+                        <li class="list-group-item"><strong>Facade Pattern:</strong> For simplifying the payment processing interface</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Test Payment Processing</h5>
+                </div>
+                <div class="card-body">
+                    <form id="paymentForm">
+                        <div class="mb-3">
+                            <label for="customerId" class="form-label">Customer ID</label>
+                            <input type="text" class="form-control" id="customerId" value="CUST-123" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="paymentMethod" class="form-label">Payment Method</label>
+                            <select class="form-select" id="paymentMethod" required>
+                                <option value="creditcard">Credit Card</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="banktransfer">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shippingAddress" class="form-label">Shipping Address</label>
+                            <input type="text" class="form-control" id="shippingAddress" value="123 Main St, City, State" required>
+                        </div>
+                        <div id="paymentDetailsContainer">
+                            <div class="mb-3" id="creditCardDetails">
+                                <label for="cardNumber" class="form-label">Card Number</label>
+                                <input type="text" class="form-control" id="cardNumber" placeholder="1234567890123456" value="1234567890123456" required>
+                            </div>
+                            <div class="mb-3" id="paypalDetails" style="display: none;">
+                                <label for="paypalEmail" class="form-label">PayPal Email</label>
+                                <input type="email" class="form-control" id="paypalEmail" placeholder="user@example.com" value="user@example.com" required>
+                            </div>
+                            <div class="mb-3" id="bankTransferDetails" style="display: none;">
+                                <label for="accountNumber" class="form-label">Account Number</label>
+                                <input type="text" class="form-control" id="accountNumber" placeholder="1234567890" value="1234567890" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Process Payment</button>
+                    </form>
+                    <div id="result" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5>Create New Order</h5>
+                </div>
+                <div class="card-body">
+                    <p>Create a new order using all design patterns with full customization options.</p>
+                    <a href="@Url.Action("CreateOrder", "Payment")" class="btn btn-success">Create New Order</a>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>View Pattern Demonstrations</h5>
+                </div>
+                <div class="card-body">
+                    <a href="@Url.Action("Demo", "Payment")" class="btn btn-secondary">View All Pattern Demos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Payment method change handler - show/hide appropriate fields
+    document.getElementById('paymentMethod').addEventListener('change', function() {
+        const method = this.value;
+        
+        // Hide all payment detail fields
+        document.getElementById('creditCardDetails').style.display = 'none';
+        document.getElementById('paypalDetails').style.display = 'none';
+        document.getElementById('bankTransferDetails').style.display = 'none';
+        
+        // Remove required attribute from all fields
+        document.getElementById('cardNumber').removeAttribute('required');
+        document.getElementById('paypalEmail').removeAttribute('required');
+        document.getElementById('accountNumber').removeAttribute('required');
+        
+        // Show and set required for the selected payment method
+        if (method === 'creditcard') {
+            document.getElementById('creditCardDetails').style.display = 'block';
+            document.getElementById('cardNumber').setAttribute('required', 'required');
+        } else if (method === 'paypal') {
+            document.getElementById('paypalDetails').style.display = 'block';
+            document.getElementById('paypalEmail').setAttribute('required', 'required');
+        } else if (method === 'banktransfer') {
+            document.getElementById('bankTransferDetails').style.display = 'block';
+            document.getElementById('accountNumber').setAttribute('required', 'required');
+        }
+    });
+
+    // Initialize on page load
+    document.getElementById('paymentMethod').dispatchEvent(new Event('change'));
+
+    document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const paymentDetails = {};
+        
+        if (paymentMethod === 'creditcard') {
+            paymentDetails.cardNumber = document.getElementById('cardNumber').value;
+        } else if (paymentMethod === 'paypal') {
+            paymentDetails.email = document.getElementById('paypalEmail').value;
+        } else if (paymentMethod === 'banktransfer') {
+            paymentDetails.accountNumber = document.getElementById('accountNumber').value;
+        }
+        
+        const request = {
+            customerId: document.getElementById('customerId').value,
+            paymentMethod: paymentMethod,
+            shippingAddress: document.getElementById('shippingAddress').value,
+            paymentDetails: paymentDetails
+        };
+        
+        try {
+            const response = await fetch('@Url.Action("ProcessPayment", "Payment")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(request)
+            });
+            
+            const result = await response.json();
+            const resultDiv = document.getElementById('result');
+            
+            if (result.success) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <h6>Payment Successful!</h6>
+                        <p><strong>Message:</strong> ${result.message}</p>
+                        <p><strong>Transaction ID:</strong> ${result.transactionId}</p>
+                        <p><strong>Order ID:</strong> ${result.orderId}</p>
+                        <p><strong>Final Total:</strong> $${result.finalTotal.toFixed(2)}</p>
+                        <p><strong>Processing Fee:</strong> $${result.processingFee.toFixed(2)}</p>
+                        <p><strong>Order Description:</strong> ${result.orderDescription}</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Payment Failed:</strong> ${result.message}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            document.getElementById('result').innerHTML = `
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> ${error.message}
+                </div>
+            `;
+        }
+    });
+</script>
+
