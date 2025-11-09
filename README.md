@@ -131,7 +131,6 @@ decimal total = order.GetTotal();
 **Location:** `Payments/Patterns/Facade/PaymentFacade.cs`
 
 The Facade Pattern provides a simplified interface to the complex payment processing subsystem. It coordinates multiple patterns (Strategy, Factory, Decorator, Observer) behind a single interface.
-
 **Usage:**
 ```csharp
 var facade = new PaymentFacade(orderService);
@@ -154,6 +153,8 @@ All patterns are integrated in the `PaymentController` and work together:
 4. **Factory Pattern** creates the appropriate processor
 5. **Decorator Pattern** calculates final totals with fees
 6. **Observer Pattern** notifies about status changes
+![Alt text](diagram.png)
+
 
 ## Testing the Patterns
 
