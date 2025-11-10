@@ -8,17 +8,16 @@ using Payments.Patterns.Factory;
 using Payments.Patterns.Decorator;
 
 namespace Payments.Controllers;
-
 public class PaymentController : Controller
 {
     private readonly PaymentFacade _paymentFacade;
     private readonly OrderService _orderService;
     private readonly ILogger<PaymentController> _logger;
 
-    public PaymentController(ILogger<PaymentController> logger, ILoggerFactory loggerFactory)
+    public PaymentController(ILogger<PaymentController> logger, ILoggerFactory loggerFactory,OrderService orderService)
     {
         _logger = logger;
-        _orderService = new OrderService();
+        _orderService = orderService;
         
         _orderService.Attach(new EmailNotificationObserver("customer@example.com"));
         _orderService.Attach(new SmsNotificationObserver("+1234567890"));
@@ -26,7 +25,6 @@ public class PaymentController : Controller
         
         _paymentFacade = new PaymentFacade(_orderService);
     }
-
     public IActionResult Index()
     {
         return View();

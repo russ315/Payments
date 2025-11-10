@@ -1,7 +1,11 @@
+using Payments.Patterns.Observer;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSingleton<OrderService>();
 
 var app = builder.Build();
 
@@ -21,6 +25,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Payment}/{action=Index}/{id?}");
 
 app.Run();
